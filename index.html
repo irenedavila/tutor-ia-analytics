@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor IA - Analíticas de Uso</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Tutor IA</h2>
+                <p>Panel de Analíticas</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analíticas de uso</span>
+                </div>
+                <div class="nav-item disabled">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>Diagnóstico</span>
+                </div>
+                <div class="nav-item disabled">
+                    <i class="fas fa-tools"></i>
+                    <span>Herramientas docente</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="class-selector">
+                        <label>Clase:</label>
+                        <select id="classSelector">
+                            <option value="1eso-a">1º ESO A</option>
+                            <option value="1eso-b">1º ESO B</option>
+                            <option value="2eso-a">2º ESO A</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="period-filter">
+                        <select id="periodFilter">
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30">Últimos 30 días</option>
+                            <option value="90">Últimos 90 días</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Uso en tiempo real -->
+                <section class="section real-time-usage">
+                    <h2 class="section-title">Uso en tiempo real</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Alumnos activos esta semana</h3>
+                                <div class="metric-value">18 / 25</div>
+                                <div class="metric-subtitle">72% de la clase</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Media de mensajes por alumno</h3>
+                                <div class="metric-value">24.5</div>
+                                <div class="metric-subtitle">+3.2 vs semana anterior</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="metric-content">
+                                <h3>Uso del modo estudio</h3>
+                                <div class="metric-value">68%</div>
+                                <div class="metric-subtitle">32% modo práctica</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="usage-chart-container">
+                        <h3>Actividad semanal</h3>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-view="general">General</button>
+                            <button class="chart-tab" data-view="estudio">Modo Estudio</button>
+                            <button class="chart-tab" data-view="practica">Modo Práctica</button>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="weeklyUsageChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Focos de atención -->
+                <section class="section focus-areas">
+                    <h2 class="section-title">Focos de atención</h2>
+                    <div class="insights-grid">
+                        <div class="insight-card high-priority intervention">
+                            <div class="insight-header">
+                                <span class="priority-badge high">Alta</span>
+                                <span class="type-badge intervention">Intervención</span>
+                            </div>
+                            <div class="insight-content">
+                                <p>El tema "Ecuaciones de segundo grado" está generando muchas dudas. 12 alumnos han pedido ayuda esta semana.</p>
+                                <button class="btn-primary">Ver detalles</button>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card medium-priority wellness">
+                            <div class="insight-header">
+                                <span class="priority-badge medium">Media</span>
+                                <span class="type-badge wellness">Bienestar digital</span>
+                            </div>
+                            <div class="insight-content">
+                                <p>Se ha detectado un uso inapropiado del chat por parte de un estudiante. Revisar comportamiento.</p>
+                                <button class="btn-primary">Revisar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card low-priority trend">
+                            <div class="insight-header">
+                                <span class="priority-badge low">Baja</span>
+                                <span class="type-badge trend">Tendencia</span>
+                            </div>
+                            <div class="insight-content">
+                                <p>¡3 estudiantes han empezado a usar el modo práctica esta semana! Excelente progreso.</p>
+                                <button class="btn-primary">Ver estudiantes</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Conceptos más consultados -->
+                <section class="section concepts-section">
+                    <h2 class="section-title">Conceptos más consultados</h2>
+                    <div class="word-cloud-container">
+                        <canvas id="wordCloudChart" width="600" height="300"></canvas>
+                    </div>
+                    <div class="ai-analysis">
+                        <div class="analysis-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="analysis-content">
+                            <p><strong>Análisis de IA:</strong> Los conceptos de "Ecuaciones" y "Fotosíntesis" dominan las consultas esta semana, representando el 45% del total. Esto sugiere que los estudiantes están enfrentando dificultades específicas en álgebra y ciencias naturales. Recomiendo revisar estos temas en clase y considerar sesiones de refuerzo.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Muro de estudiantes -->
+                <section class="section students-wall">
+                    <div class="section-header">
+                        <h2 class="section-title">Muro de estudiantes</h2>
+                        <button class="btn-secondary">Ver todos</button>
+                    </div>
+                    <div class="students-grid">
+                        <div class="student-card" data-student="ana">
+                            <div class="student-avatar">
+                                <span class="avatar-emoji">👩‍🎓</span>
+                            </div>
+                            <div class="student-info">
+                                <h3>Ana García</h3>
+                                <p class="student-summary">Usuaria muy activa del modo estudio, especialmente en Ciencias. Tiene algunas dudas con Matemáticas.</p>
+                                <div class="student-metrics">
+                                    <span><i class="fas fa-comments"></i> 45 interacciones</span>
+                                    <span><i class="fas fa-clock"></i> 2.5h esta semana</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary">Ver perfil</button>
+                        </div>
+                        
+                        <div class="student-card" data-student="carlos">
+                            <div class="student-avatar">
+                                <span class="avatar-emoji">👨‍🎓</span>
+                            </div>
+                            <div class="student-info">
+                                <h3>Carlos López</h3>
+                                <p class="student-summary">Excelente progreso en modo práctica. Ha mejorado significativamente en álgebra.</p>
+                                <div class="student-metrics">
+                                    <span><i class="fas fa-comments"></i> 32 interacciones</span>
+                                    <span><i class="fas fa-clock"></i> 1.8h esta semana</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary">Ver perfil</button>
+                        </div>
+                        
+                        <div class="student-card" data-student="maria">
+                            <div class="student-avatar">
+                                <span class="avatar-emoji">👩‍🎓</span>
+                            </div>
+                            <div class="student-info">
+                                <h3>María Fernández</h3>
+                                <p class="student-summary">Actividad baja esta semana. Podría necesitar motivación para usar la IA.</p>
+                                <div class="student-metrics">
+                                    <span><i class="fas fa-comments"></i> 8 interacciones</span>
+                                    <span><i class="fas fa-clock"></i> 0.5h esta semana</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary">Ver perfil</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Profile Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalStudentName">Perfil del Estudiante</h2>
+                <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="student-profile-header">
+                    <div class="student-profile-avatar">
+                        <span id="modalStudentAvatar" class="avatar-emoji large">👩‍🎓</span>
+                    </div>
+                    <div class="student-profile-info">
+                        <h3 id="modalStudentName2">Ana García</h3>
+                        <p><i class="fas fa-calendar"></i> Último acceso: <span id="modalLastAccess">Hoy, 14:30</span></p>
+                        <p><i class="fas fa-comments"></i> Total interacciones: <span id="modalTotalInteractions">156</span></p>
+                        <p><i class="fas fa-clock"></i> Tiempo total: <span id="modalTotalTime">12.5 horas</span></p>
+                    </div>
+                </div>
+                
+                <div class="student-analytics-summary">
+                    <h4>Resumen de analítica de uso</h4>
+                    <p id="modalAnalyticsSummary">Ana es una usuaria muy activa del modo estudio, especialmente en Ciencias. Utiliza la IA principalmente para resolver dudas conceptuales y profundizar en temas complejos. En Matemáticas, aunque es competente, tiende a pedir ayuda en álgebra y geometría.</p>
+                </div>
+                
+                <div class="student-topics-history">
+                    <h4>Historial de temas consultados</h4>
+                    <div class="topics-list" id="modalTopicsList">
+                        <!-- Topics will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="student-alerts">
+                    <h4>Alertas del estudiante</h4>
+                    <div class="alerts-list" id="modalAlertsList">
+                        <!-- Alerts will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
